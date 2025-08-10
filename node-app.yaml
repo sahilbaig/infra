@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: express-app #Name of this deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: express-app #This deployment manages these tags
+  template:
+    metadata:
+      labels:
+        app: express-app #Pods will get these labels
+    spec:
+      containers:
+        - name: express
+          image: sahilbaig/my-node-app:latest
+          ports:
+            - containerPort: 3000 # Container exposes port 3000
+          envFrom:
+            - secretRef:
+                name: backend-secrets
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: express-app-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: express-app
+  ports:
+    - protocol: TCP
+      port: 3000 # Service port (cluster-internal)
+      targetPort: 3000 # Container port
+      nodePort: 31000 # External port (30000-32767)
