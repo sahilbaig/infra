@@ -4,5 +4,5 @@ metadata:
   name: react-app-config
 data:
   # Frontend environment variables
-  REACT_APP_API_BASE_URL: "http://express-app-service:3000"
+  REACT_APP_API_BASE_URL: "/api"
   REACT_APP_ENV: "production"

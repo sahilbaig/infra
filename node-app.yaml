@@ -27,11 +27,10 @@ kind: Service
 metadata:
   name: express-app-service
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: express-app
   ports:
     - protocol: TCP
       port: 3000 # Service port (cluster-internal)
       targetPort: 3000 # Container port
-      nodePort: 31000 # External port (30000-32767)

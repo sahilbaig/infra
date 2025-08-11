@@ -32,4 +32,4 @@ spec:
     - protocol: TCP
       port: 80 # port clients hit
       targetPort: 80 # port inside container
-  type: LoadBalancer
+  type: ClusterIP
